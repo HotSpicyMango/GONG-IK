@@ -30,7 +30,7 @@
 
 ---
 
-## 스크린샷 (초기 버전)
+## 스크린샷
 
 <div>
   <img width="200" alt="Image" src="https://github.com/user-attachments/assets/4c794b6f-907c-4db2-9581-aa0e086e4e9a" />
