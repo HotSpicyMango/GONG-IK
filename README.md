@@ -32,8 +32,12 @@
 
 ## 스크린샷 (초기 버전)
 
-![Image](https://github.com/user-attachments/assets/ca3f1492-8816-43c2-9ca7-39bc63ccb11d) | ![Image](https://github.com/user-attachments/assets/ac025a31-8fb1-4b7a-b0b5-348a6cbbcedc) | ![Image](https://github.com/user-attachments/assets/35ff480e-1a11-41e7-8710-0d8b53b4aa98) | ![Image](https://github.com/user-attachments/assets/758c3c56-49f9-447e-8b67-f738b677ea45)
----|---|---|---|
+<div>
+  <img width="200" alt="Image" src="https://github.com/user-attachments/assets/4c794b6f-907c-4db2-9581-aa0e086e4e9a" />
+  <img width="200" alt="Image" src="https://github.com/user-attachments/assets/4da70ec8-947b-4a26-92f4-a4a6d92c030d" />
+  <img width="200" alt="Image" src="https://github.com/user-attachments/assets/972dac25-6d99-436f-9eff-356257eb922b" />
+  <img width="200" alt="Image" src="https://github.com/user-attachments/assets/1e741f69-f264-4890-b7ef-ac6a338c7031" />
+</div>
 
 ---
 
