@@ -1,24 +1,32 @@
 <resources>
     <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:fontFamily">@font/font</item>
-        <item name="colorPrimary">@color/oneui_primary</item>
-        <item name="colorOnPrimary">@color/oneui_onPrimary</item>
-        <item name="colorPrimaryContainer">@color/oneui_primaryContainer</item>
-        <item name="colorOnPrimaryContainer">@color/oneui_onPrimaryContainer</item>
 
-        <item name="colorSecondary">@color/oneui_secondary</item>
-        <item name="colorOnSecondary">@color/oneui_onSecondary</item>
+        <item name="colorPrimary">@color/button_primary</item>
+        <item name="colorOnPrimary">@android:color/white</item>
 
-        <item name="android:colorBackground">@color/oneui_background</item>
-        <item name="colorSurface">@color/oneui_surface</item>
-        <item name="colorOnSurface">@color/oneui_onSurface</item>
-        <item name="colorSurfaceVariant">@color/oneui_surfaceVariant</item>
-        <item name="colorOnSurfaceVariant">@color/oneui_onSurfaceVariant</item>
-        <item name="colorOutline">@color/oneui_outline</item>
+        <item name="colorPrimaryContainer">@color/card_bg</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
 
-        <item name="colorError">@color/oneui_error</item>
-        <item name="colorOnError">@color/oneui_onError</item>
+        <item name="colorSecondary">@color/progress_accent2</item>
+        <item name="colorOnSecondary">@android:color/white</item>
 
-        <item name="colorControlHighlight">@color/oneui_ripple</item>
+        <item name="android:colorBackground">@color/background</item>
+
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <item name="colorSurfaceVariant">@color/more</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <item name="colorOutline">@color/more</item>
+
+        <item name="colorError">@color/button_reset</item>
+        <item name="colorOnError">@android:color/white</item>
+
+        <item name="colorControlHighlight">@color/progress_accent2</item>
+
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="elevationOverlayEnabled">false</item>
     </style>
 </resources>

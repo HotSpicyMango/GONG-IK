@@ -655,10 +655,51 @@ public class MainActivity extends AppCompatActivity {
             textViewProgressPercent.setText("0%");
             progressBar.setProgress(0);
         } else if (nowMillis >= dischargeMillis) {
-            textViewDday.setText("전역");
+            long diffMillis = nowMillis - dischargeMillis;
+            long diffDays = (long) Math.floor((double) diffMillis / (24 * 60 * 60 * 1000));
+
+            // --- 달력 기준 경과 개월/일 계산 ---
+            Calendar today = Calendar.getInstance();
+            Calendar discharge = (Calendar) dischargeDate.clone();
+
+            int years = today.get(Calendar.YEAR) - discharge.get(Calendar.YEAR);
+            int months = today.get(Calendar.MONTH) - discharge.get(Calendar.MONTH);
+            int days = today.get(Calendar.DAY_OF_MONTH) - discharge.get(Calendar.DAY_OF_MONTH);
+
+            // 일수 보정
+            if (days < 0) {
+                months--;
+                Calendar temp = (Calendar) today.clone();
+                temp.add(Calendar.MONTH, -1);
+                int lastDayOfMonth = temp.getActualMaximum(Calendar.DAY_OF_MONTH);
+                days += lastDayOfMonth;
+            }
+
+            // 월수 보정
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            String ddayText = String.format(Locale.getDefault(), "+%d일", diffDays);
+            String remainText;
+            if (years > 0) {
+                remainText = String.format(Locale.getDefault(), "+%d년 %d개월 %d일", years, months, days);
+            } else if (months > 0) {
+                remainText = String.format(Locale.getDefault(), "+%d개월 %d일", months, days);
+            } else {
+                remainText = String.format(Locale.getDefault(), "+%d일", days);
+            }
+
+            textViewDday.setText(ddayText);
             TextView textViewDday2 = findViewById(R.id.dday_2);
-            if (textViewDday2 != null) textViewDday2.setText("");
-            textViewProgressPercent.setText("100%");
+            if (textViewDday2 != null) textViewDday2.setText(remainText);
+
+            // 퍼센트는 100% 이상으로 표시 (프로그레스바는 100% 고정)
+            double progress = (double) (nowMillis - enlistMillis) / (dischargeMillis - enlistMillis);
+            String percentStr = String.format(Locale.getDefault(), "%.7f%%", progress * 100);
+            textViewProgressPercent.setText(percentStr);
+
             progressBar.setProgress(progressBar.getMax());
         } else {
             long diffMillis = dischargeMillis - nowMillis;
@@ -696,8 +737,10 @@ public class MainActivity extends AppCompatActivity {
             String remainText;
             if (years > 0) {
                 remainText = String.format(Locale.getDefault(), "%d년 %d개월 %d일", years, months, days);
-            } else {
+            } else if (months > 0) {
                 remainText = String.format(Locale.getDefault(), "%d개월 %d일", months, days);
+            } else {
+                remainText = String.format(Locale.getDefault(), "%d일", days);
             }
             textViewDday.setText(ddayText);
             TextView textViewDday2 = findViewById(R.id.dday_2);

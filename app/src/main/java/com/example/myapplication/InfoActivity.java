@@ -3,6 +3,7 @@ package com.example.myapplication;
 import android.os.Bundle;
 import android.text.Html;
 import android.widget.TextView;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -16,6 +17,11 @@ public class InfoActivity extends AppCompatActivity {
         setContentView(R.layout.activity_info);  // XML 연결!
 
         TextView textInfo = findViewById(R.id.textInfo);
+        Button buttonHome = findViewById(R.id.buttonHome);
+
+        buttonHome.setOnClickListener(v -> {
+            finish();
+        });
         try {
             InputStream is = getAssets().open("info.html");
             int size = is.available();

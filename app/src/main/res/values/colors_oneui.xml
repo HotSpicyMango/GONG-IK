@@ -35,5 +35,5 @@
     <color name="mainbarstroke">#33000000</color>
     <color name="confirmtext">#FFFFFF</color>
     <color name="morebutton">#50000000</color>
-    <color name="reset">#FF0000</color>
+    <color name="reset">#E5484D</color>
 </resources>
