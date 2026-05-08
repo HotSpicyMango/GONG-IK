@@ -28,16 +28,16 @@ body {
     font-family: 'Pretendard', sans-serif;
     font-size: 17px;
     line-height: 1.6;
-    max-width: 800px;
+    max-width: 680px;
     margin: 20px auto;
     padding: 16px;
-    background-color: #ffffff;
-    color: #111111;
+    background-color: #FFFBFE;
+    color: #1C1B1F;
 }
 
 .title-main,
 .title-sub {
-    color: #0057d9;
+    color: #0B57D0;
     font-weight: 700;
 }
 
@@ -68,20 +68,20 @@ li + li {
 }
 
 .danger {
-    color: #B00020;
+    color: inherit;
     font-weight: 700;
 }
 
 .warning {
-    color: #E65100;
+    color: inherit;
     font-weight: 700;
 }
 
 .callout,
 .law-box {
-    border-left: 4px solid #0057d9;
-    background: rgba(0, 87, 217, 0.08);
-    border-radius: 10px;
+    border-left: 4px solid #0B57D0;
+    background: #E8F0FE;
+    border-radius: 14px;
 }
 
 .callout {
@@ -102,7 +102,7 @@ li + li {
 }
 
 .law-title {
-    color: #0057d9;
+    color: #0B57D0;
     font-weight: 700;
 }
 
@@ -113,7 +113,7 @@ body.guide-page {
 }
 
 body.guide-page h1 {
-    color: #036DF6;
+    color: #0B57D0;
     font-size: 22px;
     margin-bottom: 12px;
 }
@@ -130,7 +130,7 @@ body.guide-page li {
 }
 
 a {
-    color: #036DF6;
+    color: #0B57D0;
     text-decoration: none;
 }
 
@@ -140,41 +140,41 @@ a:hover {
 
 @media (prefers-color-scheme: dark) {
     body {
-        background-color: #121212;
-        color: #eeeeee;
+        background-color: #1C1B1F;
+        color: #E6E1E5;
     }
 
+    .law-title,
     .title-main,
-    .title-sub,
-    .law-title {
-        color: #66aaff;
+    .title-sub {
+        color: #A8C7FA;
     }
 
     .danger {
-        color: #CF6679;
+        color: inherit;
     }
 
     .warning {
-        color: #FFB74D;
+        color: inherit;
     }
 
     .callout,
     .law-box {
-        border-left-color: #66aaff;
-        background: rgba(102, 170, 255, 0.12);
+        border-left-color: #A8C7FA;
+        background: #1E3A5F;
     }
 
     body.guide-page {
-        background-color: #111216;
-        color: #E5E7EB;
+        background-color: #1C1B1F;
+        color: #E6E1E5;
     }
 
-    body.guide-page h1,
-    body.guide-page a {
-        color: #5AA7FF;
+    body.guide-page a,
+    body.guide-page h1 {
+        color: #A8C7FA;
     }
 
     body.guide-page h4 {
-        color: #9CA3AF;
+        color: #B0B7C3;
     }
 }
