@@ -1,0 +1,180 @@
+@font-face {
+    font-family: 'Pretendard';
+    src: url("file:///android_asset/fonts/pretendard_regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url("file:///android_asset/fonts/pretendard_bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 16px;
+    background-color: #ffffff;
+    color: #111111;
+}
+
+.title-main,
+.title-sub {
+    color: #0057d9;
+    font-weight: 700;
+}
+
+h1.title-main {
+    font-size: 1.5rem;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+h2.title-sub {
+    font-size: 1.125rem;
+    margin: 24px 0 8px;
+    font-weight: 700;
+}
+
+ol,
+ul {
+    padding-left: 20px;
+}
+
+body > ol,
+body > ul {
+    margin-bottom: 20px;
+}
+
+li + li {
+    margin-top: 6px;
+}
+
+.danger {
+    color: #B00020;
+    font-weight: 700;
+}
+
+.warning {
+    color: #E65100;
+    font-weight: 700;
+}
+
+.callout,
+.law-box {
+    border-left: 4px solid #0057d9;
+    background: rgba(0, 87, 217, 0.08);
+    border-radius: 10px;
+}
+
+.callout {
+    margin-top: 8px;
+    padding: 12px 14px;
+    font-size: 0.95em;
+}
+
+.law-box {
+    margin: 12px 0;
+    padding-left: 12px;
+}
+
+.law-box li,
+.law-box p,
+.law-box ul {
+    color: inherit;
+}
+
+.law-title {
+    color: #0057d9;
+    font-weight: 700;
+}
+
+body.guide-page {
+    max-width: none;
+    padding: 20px;
+    color: #111827;
+}
+
+body.guide-page h1 {
+    color: #036DF6;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+body.guide-page h4 {
+    color: #374151;
+    font-weight: 400;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+body.guide-page li {
+    margin: 8px 0;
+}
+
+a {
+    color: #036DF6;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #eeeeee;
+    }
+
+    .title-main,
+    .title-sub,
+    .law-title {
+        color: #66aaff;
+    }
+
+    .danger {
+        color: #CF6679;
+    }
+
+    .warning {
+        color: #FFB74D;
+    }
+
+    .callout,
+    .law-box {
+        border-left-color: #66aaff;
+        background: rgba(102, 170, 255, 0.12);
+    }
+
+    body.guide-page {
+        background-color: #111216;
+        color: #E5E7EB;
+    }
+
+    body.guide-page h1,
+    body.guide-page a {
+        color: #5AA7FF;
+    }
+
+    body.guide-page h4 {
+        color: #9CA3AF;
+    }
+}

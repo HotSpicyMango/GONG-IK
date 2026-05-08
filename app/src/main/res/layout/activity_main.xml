@@ -102,6 +102,19 @@
                                 android:text=" ~ 전역일"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/textViewDischargeStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@android:color/transparent"
+                                android:paddingTop="5dp"
+                                android:paddingBottom="3dp"
+                                android:text="| 🎉 전역"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="15sp"
+                                android:visibility="gone" />
                         </LinearLayout>
 
                         <androidx.constraintlayout.widget.ConstraintLayout
@@ -168,32 +181,48 @@
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="28dp"
-                android:orientation="vertical">
-
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/card_bg"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="2dp"
-                    app:cardUseCompatPadding="true"
-                    app:strokeColor="@color/more"
-                    app:strokeWidth="1.5dp">
-
-                    <LinearLayout
-                        android:id="@+id/card1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
-                        android:background="@android:color/transparent"
-                        android:orientation="vertical"
-                        android:padding="20dp">
+	            <LinearLayout
+	                android:layout_width="match_parent"
+	                android:layout_height="wrap_content"
+	                android:layout_marginTop="18dp"
+	                android:layout_marginBottom="28dp"
+	                android:orientation="vertical"
+	                android:paddingStart="5dp"
+	                android:paddingEnd="5dp">
+	
+	
+	                <Button
+	                    android:id="@+id/buttonToggleFirstYearCard"
+	                    android:layout_width="match_parent"
+	                    android:layout_height="wrap_content"
+	                    android:layout_marginBottom="8dp"
+	                    android:backgroundTint="@color/checkbutton"
+	                    android:minHeight="0dp"
+	                    android:paddingVertical="10dp"
+	                    android:text="1년차 연가 보이기"
+	                    android:textColor="@android:color/white"
+	                    android:textSize="14sp"
+	                    android:textStyle="bold"
+	                    android:visibility="gone" />
+	
+	                <com.google.android.material.card.MaterialCardView
+	                    android:id="@+id/card1_container"
+	                    android:layout_width="match_parent"
+	                    android:layout_height="wrap_content"
+	                    app:cardBackgroundColor="@color/card_bg"
+	                    app:cardCornerRadius="24dp"
+	                    app:cardElevation="2dp"
+	                    app:cardUseCompatPadding="false"
+	                    app:strokeColor="@color/more"
+	                    app:strokeWidth="1.5dp">
+	
+	                    <LinearLayout
+	                        android:id="@+id/card1"
+	                        android:layout_width="match_parent"
+	                        android:layout_height="wrap_content"
+	                        android:background="@android:color/transparent"
+	                        android:orientation="vertical"
+	                        android:padding="20dp">
 
                         <TextView
                             android:id="@+id/title1"
@@ -314,25 +343,24 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    app:cardBackgroundColor="@color/card_bg"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="2dp"
-                    app:cardUseCompatPadding="true"
-                    app:strokeColor="@color/more"
-                    app:strokeWidth="1.5dp">
-
-                    <LinearLayout
-                        android:id="@+id/card2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
-                        android:background="@android:color/transparent"
-                        android:orientation="vertical"
-                        android:padding="20dp">
+	                <com.google.android.material.card.MaterialCardView
+	                    android:layout_width="match_parent"
+	                    android:layout_height="wrap_content"
+	                    android:layout_marginTop="8dp"
+	                    app:cardBackgroundColor="@color/card_bg"
+	                    app:cardCornerRadius="24dp"
+	                    app:cardElevation="2dp"
+	                    app:cardUseCompatPadding="false"
+	                    app:strokeColor="@color/more"
+	                    app:strokeWidth="1.5dp">
+	
+	                    <LinearLayout
+	                        android:id="@+id/card2"
+	                        android:layout_width="match_parent"
+	                        android:layout_height="wrap_content"
+	                        android:background="@android:color/transparent"
+	                        android:orientation="vertical"
+	                        android:padding="20dp">
 
                         <TextView
                             android:id="@+id/title2"
@@ -453,26 +481,24 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginBottom="4dp"
-                    app:cardBackgroundColor="@color/card_bg"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="2dp"
-                    app:cardUseCompatPadding="true"
-                    app:strokeColor="@color/more"
-                    app:strokeWidth="1.5dp">
-
-                    <LinearLayout
-                        android:id="@+id/card3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
-                        android:background="@android:color/transparent"
-                        android:orientation="vertical"
-                        android:padding="20dp">
+	                <com.google.android.material.card.MaterialCardView
+	                    android:layout_width="match_parent"
+	                    android:layout_height="wrap_content"
+	                    android:layout_marginTop="8dp"
+	                    app:cardBackgroundColor="@color/card_bg"
+	                    app:cardCornerRadius="24dp"
+	                    app:cardElevation="2dp"
+	                    app:cardUseCompatPadding="false"
+	                    app:strokeColor="@color/more"
+	                    app:strokeWidth="1.5dp">
+	
+	                    <LinearLayout
+	                        android:id="@+id/card3"
+	                        android:layout_width="match_parent"
+	                        android:layout_height="wrap_content"
+	                        android:background="@android:color/transparent"
+	                        android:orientation="vertical"
+	                        android:padding="20dp">
 
                         <TextView
                             android:id="@+id/title3"

@@ -8,16 +8,16 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.view.inputmethod.InputMethodManager;
 import android.view.View;
 import android.content.Context;
-import android.view.Choreographer;
 import android.view.MotionEvent;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
@@ -49,11 +49,13 @@ public class MainActivity extends AppCompatActivity {
     private static final String PREFS = "app_prefs";
     // 최초 실행 여부 플래그 키
     private static final String PREF_FIRST_RUN = "first_run";
+    private static final String PREF_SHOW_LOCKED_FIRST_YEAR_CARD = "show_locked_first_year_card";
+    private static final long PROGRESS_UPDATE_INTERVAL_MS = 100L;
 
     // === 상단 날짜/진행률 UI 컴포넌트 ===
     private TextView textViewEnlistDate;
 
-    private TextView textViewDischargeDate, textViewDday, textViewProgressPercent;
+    private TextView textViewDischargeDate, textViewDischargeStatus, textViewDday, textViewDday2, textViewProgressPercent;
     private ProgressBar progressBar;
 
     // 사용자가 선택/복원한 입영일 (자정 기준)
@@ -62,7 +64,21 @@ public class MainActivity extends AppCompatActivity {
     private Calendar dischargeDate = null;
 
     // === 진행률 갱신 및 키보드 제스처 처리용 상태 ===
-    private Choreographer.FrameCallback frameCallback;
+    private final Handler progressHandler = new Handler(Looper.getMainLooper());
+    private boolean progressUpdatesRunning = false;
+    private final Runnable progressRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (!progressUpdatesRunning) return;
+
+            updateProgress();
+            if (enlistDate != null && dischargeDate != null) {
+                progressHandler.postDelayed(this, PROGRESS_UPDATE_INTERVAL_MS);
+            } else {
+                progressUpdatesRunning = false;
+            }
+        }
+    };
     private boolean isGuideShowing = false;
     // 터치 제스처 판별용 (스크롤 중에는 키보드 유지)
     private float touchDownX, touchDownY;
@@ -70,10 +86,10 @@ public class MainActivity extends AppCompatActivity {
     private int touchSlop;
     private int tapTimeout;
     // === 1년차 카드 제어용 UI 필드 ===
-    // 1년차 연가 카드 루트 레이아웃(잠금 시 반투명 처리)
-    private LinearLayout card1; // 1년차 카드 루트 레이아웃
+    private View card1Container;
     private EditText editDays1, editHours1, editMinutes1;
-    private Button buttonMinus1;
+    private Button buttonMinus1, buttonToggleFirstYearCard;
+    private boolean showLockedFirstYearCard = false;
 
     /**
      * 연가/병가 시간을 일/시간/분 단위로 보관·연산하는 데이터 클래스
@@ -188,7 +204,30 @@ public class MainActivity extends AppCompatActivity {
         remaining3Right.setText(" / 30일");
     }
 
-    private TextView textRemaining1, textRemaining2, textRemaining3;
+    private void setMainContentView() {
+        setContentView(R.layout.activity_main);
+        bindViews();
+    }
+
+    private void bindViews() {
+        textViewEnlistDate = findViewById(R.id.textViewDischargeDate2);
+        textViewDischargeDate = findViewById(R.id.textViewDischargeDate);
+        textViewDischargeStatus = findViewById(R.id.textViewDischargeStatus);
+        textViewDday = findViewById(R.id.textViewDday);
+        textViewDday2 = findViewById(R.id.dday_2);
+        textViewProgressPercent = findViewById(R.id.textViewProgressPercent);
+
+        progressBar = findViewById(R.id.progressBar);
+        progressBar.setMax(10000);
+        progressBar.setProgressDrawable(ContextCompat.getDrawable(this, R.drawable.progress_bar_rounded));
+
+        card1Container = findViewById(R.id.card1_container);
+        editDays1 = findViewById(R.id.editDays1);
+        editHours1 = findViewById(R.id.editHours1);
+        editMinutes1 = findViewById(R.id.editMinutes1);
+        buttonMinus1 = findViewById(R.id.buttonMinus1);
+        buttonToggleFirstYearCard = findViewById(R.id.buttonToggleFirstYearCard);
+    }
 
     /**
      * 액티비티 초기화
@@ -196,13 +235,13 @@ public class MainActivity extends AppCompatActivity {
      * 2) 최초 실행 가이드 표시 로직 및 결과 수신
      * 3) View 바인딩, IME(Next/Done) 설정, 입력 에러 클리어 리스너 연결
      * 4) 저장된 날짜/연가/병가 값 복원 및 UI 초기 표시
-     * 5) 진행률 프레임 콜백 등록 및 버튼 이벤트 연결
+     * 5) 진행률 갱신 루프 및 버튼 이벤트 연결
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setMainContentView();
 
         // 가장 대중적인 키보드 동작: 레이아웃 리사이즈
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
@@ -225,6 +264,7 @@ public class MainActivity extends AppCompatActivity {
 
         // 최초 실행 시(또는 아직 입영일 저장 안된 경우) 가이드 표시
         SharedPreferences fr = getSharedPreferences(PREFS, MODE_PRIVATE);
+        showLockedFirstYearCard = fr.getBoolean(PREF_SHOW_LOCKED_FIRST_YEAR_CARD, false);
         boolean isFirstRun = fr.getBoolean(PREF_FIRST_RUN, true);
         boolean hasEnlistSaved = getSharedPreferences("myPrefs", MODE_PRIVATE).contains("enlistMillis");
         boolean shouldShowGuide = isFirstRun && enlistDate == null && dischargeDate == null && !hasEnlistSaved;
@@ -237,25 +277,6 @@ public class MainActivity extends AppCompatActivity {
         int nightModeFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         insets.setAppearanceLightStatusBars(nightModeFlags == Configuration.UI_MODE_NIGHT_NO);
 
-        // ✅ 1. View 바인딩 먼저
-        textViewEnlistDate = findViewById(R.id.textViewDischargeDate2);
-        textViewDischargeDate = findViewById(R.id.textViewDischargeDate);
-        textViewDday = findViewById(R.id.textViewDday);
-        textViewProgressPercent = findViewById(R.id.textViewProgressPercent);
-        progressBar = findViewById(R.id.progressBar);
-        progressBar.setMax(10000);
-        progressBar.setProgressDrawable(ContextCompat.getDrawable(this, R.drawable.progress_bar_rounded));
-        textRemaining1 = findViewById(R.id.remaining1_left);
-        textRemaining2 = findViewById(R.id.remaining2_left);
-        textRemaining3 = findViewById(R.id.remaining3_left);
-
-
-
-        editDays1 = findViewById(R.id.editDays1);
-        editHours1 = findViewById(R.id.editHours1);
-        editMinutes1 = findViewById(R.id.editMinutes1);
-        buttonMinus1 = findViewById(R.id.buttonMinus1);
-        card1 = findViewById(R.id.card1);
         // 1년차: IME 동작 설정 (NEXT, DONE)
         editDays1.setImeOptions(EditorInfo.IME_ACTION_NEXT);
         editHours1.setImeOptions(EditorInfo.IME_ACTION_NEXT);
@@ -315,15 +336,6 @@ public class MainActivity extends AppCompatActivity {
         progress2.setMax(13 * 480);
         progress3.setMax(30 * 480);
 
-        // 프레임 동기화 콜백 (디스플레이 vsync 기준)
-        frameCallback = new Choreographer.FrameCallback() {
-            @Override
-            public void doFrame(long frameTimeNanos) {
-                updateProgress();
-                Choreographer.getInstance().postFrameCallback(this);
-            }
-        };
-
         // 4. SharedPreferences 복원
         SharedPreferences prefs = getSharedPreferences("myPrefs", MODE_PRIVATE);
         if (prefs.contains("enlistMillis")) {
@@ -367,7 +379,7 @@ public class MainActivity extends AppCompatActivity {
             }
             updateProgress();
             updateFirstYearLockUI();
-            Choreographer.getInstance().postFrameCallback(frameCallback);
+            startProgressUpdates();
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy년 MM월 dd일", Locale.getDefault());
             textViewEnlistDate.setText(sdf.format(enlistDate.getTime()));
             textViewDischargeDate.setText(" ~ " + sdf.format(dischargeDate.getTime()));
@@ -399,6 +411,17 @@ public class MainActivity extends AppCompatActivity {
             if (cf1 != null) cf1.clearFocus();
             hideKeyboard(v);
         });
+
+        if (buttonToggleFirstYearCard != null) {
+            buttonToggleFirstYearCard.setOnClickListener(v -> {
+                showLockedFirstYearCard = !showLockedFirstYearCard;
+                getSharedPreferences(PREFS, MODE_PRIVATE)
+                        .edit()
+                        .putBoolean(PREF_SHOW_LOCKED_FIRST_YEAR_CARD, showLockedFirstYearCard)
+                        .apply();
+                updateFirstYearLockUI();
+            });
+        }
 
         buttonMinus2.setOnClickListener(v -> {
             int[] n2 = normalizeInput(editDays2, editHours2, editMinutes2);
@@ -465,9 +488,35 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (enlistDate != null && dischargeDate != null) {
-            Choreographer.getInstance().postFrameCallback(frameCallback);
+            startProgressUpdates();
         }
         updateFirstYearLockUI();
+    }
+
+    private void startProgressUpdates() {
+        if (progressUpdatesRunning) return;
+        progressUpdatesRunning = true;
+        progressHandler.removeCallbacks(progressRunnable);
+        progressRunnable.run();
+    }
+
+    private void stopProgressUpdates() {
+        progressUpdatesRunning = false;
+        progressHandler.removeCallbacks(progressRunnable);
+    }
+
+    private void setDdayDetailText(String text) {
+        if (textViewDday2 != null) {
+            textViewDday2.setText(text);
+        }
+    }
+
+    private void updateDischargeStatusText() {
+        if (textViewDischargeStatus == null) return;
+
+        boolean discharged = dischargeDate != null
+                && System.currentTimeMillis() >= dischargeDate.getTimeInMillis();
+        textViewDischargeStatus.setVisibility(discharged ? View.VISIBLE : View.GONE);
     }
 
     // 입영/전역일 및 진행률 UI를 초기 상태로 되돌리고 저장값을 제거
@@ -479,8 +528,9 @@ public class MainActivity extends AppCompatActivity {
         textViewDday.setText("D - ");
         textViewProgressPercent.setText("0%");
         progressBar.setProgress(0);
+        updateDischargeStatusText();
         updateFirstYearLockUI();
-        Choreographer.getInstance().removeFrameCallback(frameCallback);
+        stopProgressUpdates();
         clearEnlistDischargeFromPrefs();
     }
 
@@ -575,27 +625,26 @@ public class MainActivity extends AppCompatActivity {
         return System.currentTimeMillis() >= lockStart;
     }
 
-    // 1년차 연가 입력 영역 및 버튼을 잠금/해제하고 안내 태그를 토글
+    // 1년차 연가 입력 영역 및 버튼을 잠금/해제하고 잠금 시 카드 전체를 숨김
     private void updateFirstYearLockUI() {
         boolean locked = isFirstYearLocked();
 
-        if (card1 != null)          card1.setAlpha(locked ? 0.3f : 1.0f);
+        if (buttonToggleFirstYearCard != null) {
+            buttonToggleFirstYearCard.setVisibility(locked ? View.VISIBLE : View.GONE);
+            buttonToggleFirstYearCard.setText(showLockedFirstYearCard
+                    ? "1년차 연가 숨기기"
+                    : "1년차 연가 보이기");
+        }
+
+        if (card1Container != null) {
+            card1Container.setVisibility(!locked || showLockedFirstYearCard ? View.VISIBLE : View.GONE);
+        }
 
         if (buttonMinus1 != null) { buttonMinus1.setEnabled(!locked); }
 
         if (editDays1 != null)   { editDays1.setEnabled(!locked); }
         if (editHours1 != null)  { editHours1.setEnabled(!locked); }
         if (editMinutes1 != null){ editMinutes1.setEnabled(!locked); }
-
-        if (textRemaining1 != null) {
-            String base = textRemaining1.getText().toString();
-            String tag = "\n\n<사용 불가>";
-            if (locked && !base.contains(tag)) {
-                textRemaining1.setText(base + tag);
-            } else if (!locked && base.contains(tag)) {
-                textRemaining1.setText(base.replace(tag, ""));
-            }
-        }
     }
 
 
@@ -619,8 +668,8 @@ public class MainActivity extends AppCompatActivity {
                     updateProgress();
                     updateFirstYearLockUI();
 
-                    Choreographer.getInstance().removeFrameCallback(frameCallback);
-                    Choreographer.getInstance().postFrameCallback(frameCallback);
+                    stopProgressUpdates();
+                    startProgressUpdates();
 
                     // Immediately persist the dates and clear first-run
                     saveEnlistDischargeToPrefs();
@@ -633,28 +682,39 @@ public class MainActivity extends AppCompatActivity {
         dpd.show();
     }
 
+    private long getStartOfNextDayMillis(Calendar date) {
+        Calendar nextDay = (Calendar) date.clone();
+        nextDay.set(Calendar.HOUR_OF_DAY, 0);
+        nextDay.set(Calendar.MINUTE, 0);
+        nextDay.set(Calendar.SECOND, 0);
+        nextDay.set(Calendar.MILLISECOND, 0);
+        nextDay.add(Calendar.DAY_OF_MONTH, 1);
+        return nextDay.getTimeInMillis();
+    }
+
     // 현재 시각 기준 D-day(잔여일)와 진행률(%)을 계산하여 프로그레스바/텍스트 업데이트
     private void updateProgress() {
         if (enlistDate == null || dischargeDate == null) {
             textViewDday.setText("D -");
-            TextView textViewDday2 = findViewById(R.id.dday_2);
-            if (textViewDday2 != null) textViewDday2.setText("");
+            setDdayDetailText("");
             textViewProgressPercent.setText("0%");
             progressBar.setProgress(0);
+            updateDischargeStatusText();
             return;
         }
 
         long nowMillis = System.currentTimeMillis();
         long enlistMillis = enlistDate.getTimeInMillis();
         long dischargeMillis = dischargeDate.getTimeInMillis();
+        long dischargeDayEndMillis = getStartOfNextDayMillis(dischargeDate);
+        updateDischargeStatusText();
 
         if (nowMillis < enlistMillis) {
             textViewDday.setText("입대 전");
-            TextView textViewDday2 = findViewById(R.id.dday_2);
-            if (textViewDday2 != null) textViewDday2.setText("");
+            setDdayDetailText("");
             textViewProgressPercent.setText("0%");
             progressBar.setProgress(0);
-        } else if (nowMillis >= dischargeMillis) {
+        } else if (nowMillis >= dischargeDayEndMillis) {
             long diffMillis = nowMillis - dischargeMillis;
             long diffDays = (long) Math.floor((double) diffMillis / (24 * 60 * 60 * 1000));
 
@@ -692,8 +752,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             textViewDday.setText(ddayText);
-            TextView textViewDday2 = findViewById(R.id.dday_2);
-            if (textViewDday2 != null) textViewDday2.setText(remainText);
+            setDdayDetailText(remainText);
 
             // 퍼센트는 100% 이상으로 표시 (프로그레스바는 100% 고정)
             double progress = (double) (nowMillis - enlistMillis) / (dischargeMillis - enlistMillis);
@@ -743,8 +802,7 @@ public class MainActivity extends AppCompatActivity {
                 remainText = String.format(Locale.getDefault(), "%d일", days);
             }
             textViewDday.setText(ddayText);
-            TextView textViewDday2 = findViewById(R.id.dday_2);
-            if (textViewDday2 != null) textViewDday2.setText(remainText);
+            setDdayDetailText(remainText);
 
             long elapsedMillis = nowMillis - enlistMillis;
             double progress = (double) elapsedMillis / (dischargeMillis - enlistMillis);
@@ -817,7 +875,7 @@ public class MainActivity extends AppCompatActivity {
         saveEnlistDischargeToPrefs();
         saveLeaveToPrefs();
 
-        Choreographer.getInstance().removeFrameCallback(frameCallback);
+        stopProgressUpdates();
     }
 
 
@@ -825,7 +883,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        Choreographer.getInstance().removeFrameCallback(frameCallback);
+        stopProgressUpdates();
     }
 
     // 최초 실행 가이드(바텀시트) 표시 및 실패 시 날짜 선택으로 폴백
@@ -878,8 +936,8 @@ public class MainActivity extends AppCompatActivity {
 
         updateProgress();
         updateFirstYearLockUI();
-        Choreographer.getInstance().removeFrameCallback(frameCallback);
-        Choreographer.getInstance().postFrameCallback(frameCallback);
+        stopProgressUpdates();
+        startProgressUpdates();
 
         saveEnlistDischargeToPrefs();
     }
