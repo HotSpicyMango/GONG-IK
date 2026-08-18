@@ -9,15 +9,13 @@
     android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
-
-
     <ScrollView
         android:id="@+id/scrollView2"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:fillViewport="true"
-        android:layout_marginBottom="72dp"
+        android:layout_marginBottom="80dp"
         android:paddingBottom="48dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -191,19 +189,26 @@
 	                android:paddingEnd="5dp">
 	
 	
-	                <Button
+	                <com.google.android.material.button.MaterialButton
 	                    android:id="@+id/buttonToggleFirstYearCard"
 	                    android:layout_width="match_parent"
 	                    android:layout_height="wrap_content"
 	                    android:layout_marginBottom="8dp"
-	                    android:backgroundTint="@color/checkbutton"
+	                    android:backgroundTint="@color/card_bg"
 	                    android:minHeight="0dp"
-	                    android:paddingVertical="10dp"
+	                    android:paddingVertical="11dp"
 	                    android:text="1년차 연가 보이기"
-	                    android:textColor="@android:color/white"
+	                    android:textColor="@color/button_outline"
 	                    android:textSize="14sp"
 	                    android:textStyle="bold"
-	                    android:visibility="gone" />
+	                    android:visibility="gone"
+	                    app:cornerRadius="14dp"
+	                    app:icon="@drawable/ic_visibility"
+	                    app:iconGravity="textStart"
+	                    app:iconPadding="8dp"
+	                    app:iconTint="@color/button_outline"
+	                    app:strokeColor="@color/button_outline"
+	                    app:strokeWidth="1.2dp" />
 	
 	                <com.google.android.material.card.MaterialCardView
 	                    android:id="@+id/card1_container"
@@ -330,13 +335,13 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="8dp"
-                                android:backgroundTint="@color/checkbutton"
+                                android:backgroundTint="@color/button_action_bg"
                                 android:minWidth="0dp"
                                 android:minHeight="0dp"
                                 android:paddingHorizontal="18dp"
                                 android:paddingVertical="10dp"
                                 android:text="적용"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/button_action_text"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -468,13 +473,13 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="8dp"
-                                android:backgroundTint="@color/checkbutton"
+                                android:backgroundTint="@color/button_action_bg"
                                 android:minWidth="0dp"
                                 android:minHeight="0dp"
                                 android:paddingHorizontal="18dp"
                                 android:paddingVertical="10dp"
                                 android:text="적용"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/button_action_text"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -606,13 +611,13 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="8dp"
-                                android:backgroundTint="@color/checkbutton"
+                                android:backgroundTint="@color/button_action_bg"
                                 android:minWidth="0dp"
                                 android:minHeight="0dp"
                                 android:paddingHorizontal="18dp"
                                 android:paddingVertical="10dp"
                                 android:text="적용"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/button_action_text"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -622,89 +627,13 @@
         </LinearLayout>
     </ScrollView>
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="-12dp" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline4"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="-48dp" />
-
-    <androidx.constraintlayout.widget.Group
-        android:id="@+id/group"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toTopOf="parent"
-        app:layout_constraintEnd_toStartOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline7"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="-281dp" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline9"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="-44dp" />
-
-    <LinearLayout
+    <include
         android:id="@+id/bottomMenu"
+        layout="@layout/view_bottom_nav"
         android:layout_width="0dp"
-        android:layout_height="60dp"
-        android:background="@color/card_bg"
-        android:elevation="10dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-
+        android:layout_height="80dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <Button
-            android:id="@+id/buttonHome"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:text="홈"
-            android:textColor="@color/progress_accent2"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnGuide"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:text="더보기"
-            android:textColor="@color/text_secondary"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/button2"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:text="초기화"
-            android:textColor="@color/reset"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

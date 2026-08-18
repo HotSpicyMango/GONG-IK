@@ -31,13 +31,13 @@ body {
     max-width: 680px;
     margin: 20px auto;
     padding: 16px;
-    background-color: #FFFBFE;
-    color: #1C1B1F;
+    background-color: #F5F7FA;
+    color: #111827;
 }
 
 .title-main,
 .title-sub {
-    color: #0B57D0;
+    color: #0072DE;
     font-weight: 700;
 }
 
@@ -79,8 +79,8 @@ li + li {
 
 .callout,
 .law-box {
-    border-left: 4px solid #0B57D0;
-    background: #E8F0FE;
+    border-left: 4px solid #0072DE;
+    background: #EAF3FF;
     border-radius: 14px;
 }
 
@@ -102,7 +102,7 @@ li + li {
 }
 
 .law-title {
-    color: #0B57D0;
+    color: #0072DE;
     font-weight: 700;
 }
 
@@ -113,7 +113,7 @@ body.guide-page {
 }
 
 body.guide-page h1 {
-    color: #0B57D0;
+    color: #0072DE;
     font-size: 22px;
     margin-bottom: 12px;
 }
@@ -130,7 +130,7 @@ body.guide-page li {
 }
 
 a {
-    color: #0B57D0;
+    color: #0072DE;
     text-decoration: none;
 }
 
@@ -140,14 +140,14 @@ a:hover {
 
 @media (prefers-color-scheme: dark) {
     body {
-        background-color: #1C1B1F;
-        color: #E6E1E5;
+        background-color: #0F1115;
+        color: #F3F4F6;
     }
 
     .law-title,
     .title-main,
     .title-sub {
-        color: #A8C7FA;
+        color: #90CAF9;
     }
 
     .danger {
@@ -160,18 +160,18 @@ a:hover {
 
     .callout,
     .law-box {
-        border-left-color: #A8C7FA;
-        background: #1E3A5F;
+        border-left-color: #90CAF9;
+        background: #102A43;
     }
 
     body.guide-page {
-        background-color: #1C1B1F;
-        color: #E6E1E5;
+        background-color: #0F1115;
+        color: #F3F4F6;
     }
 
     body.guide-page a,
     body.guide-page h1 {
-        color: #A8C7FA;
+        color: #90CAF9;
     }
 
     body.guide-page h4 {

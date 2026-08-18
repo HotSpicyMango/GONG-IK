@@ -19,21 +19,21 @@
     <color name="oneui_onSurfaceVariant">#4B5563</color>
 
     <!-- 경계/구분선 -->
-    <color name="oneui_outline">#E5E7EB</color>
+    <color name="oneui_outline">@color/more</color>
 
     <!-- 에러 -->
     <color name="oneui_error">#E53935</color>
     <color name="oneui_onError">#FFFFFF</color>
 
     <!-- 리플(One UI는 은은한 잔상) -->
-    <color name="textcolor_1">#000000</color>
+    <color name="textcolor_1">@color/text_primary</color>
     <color name="oneui_ripple">#1F000000</color>
-    <color name="textcolor">#FFFFFF</color>
+    <color name="textcolor">@color/white</color>
     <color name="mainbar">@color/tab_text_color</color>
-    <color name="progressvacation">#2962FF</color>
-    <color name="progressmain">#000000</color> // 라이트모드 : 메인 프로그레싱바 색상
-    <color name="mainbarstroke">#33000000</color>
-    <color name="confirmtext">#FFFFFF</color>
-    <color name="morebutton">#50000000</color>
-    <color name="reset">#E5484D</color>
+    <color name="progressvacation">@color/progress_accent2</color>
+    <color name="progressmain">@color/progress_accent2</color>
+    <color name="mainbarstroke">@color/more</color>
+    <color name="confirmtext">@color/white</color>
+    <color name="morebutton">@color/text_secondary</color>
+    <color name="reset">@color/button_reset</color>
 </resources>

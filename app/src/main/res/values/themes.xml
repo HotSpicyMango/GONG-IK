@@ -21,5 +21,29 @@
         <item name="elevationOverlayEnabled">false</item>
     </style>
 
+    <style name="AppBottomNavigationText">
+        <item name="android:fontFamily">@font/font</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="AppBottomNavigation">
+        <item name="android:layout_height">80dp</item>
+        <item name="android:background">@color/card_bg</item>
+        <item name="android:elevation">10dp</item>
+        <item name="android:minHeight">80dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="itemActiveIndicatorStyle">@null</item>
+        <item name="itemIconSize">21dp</item>
+        <item name="itemIconTint">@color/tab_text_color</item>
+        <item name="itemPaddingBottom">4dp</item>
+        <item name="itemPaddingTop">6dp</item>
+        <item name="itemTextAppearanceActive">@style/AppBottomNavigationText</item>
+        <item name="itemTextAppearanceInactive">@style/AppBottomNavigationText</item>
+        <item name="itemTextColor">@color/tab_text_color</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
     <style name="Theme.MyApplication" parent="Base.Theme.MyApplication"/>
 </resources>

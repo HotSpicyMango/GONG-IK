@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    // 다크 모드
+    <!-- 다크 모드 -->
     <color name="oneui_primary">#90CAF9</color>
     <color name="oneui_onPrimary">#FFFFFF</color>
     <color name="oneui_primaryContainer">#0D2C57</color>
@@ -17,18 +17,22 @@
     <color name="oneui_onSurfaceVariant">#9CA3AF</color>
     <color name="card_bg">#1A1D24</color>
     <color name="background">#0F1115</color>
-    <color name="oneui_outline">#2A2F3A</color>
+    <color name="oneui_outline">@color/more</color>
     <color name="button_reset">#E57373</color>
     <color name="oneui_onError">#2B0000</color>
     <color name="oneui_ripple">#33FFFFFF</color>
     <color name="mainbar">#2A2F3A</color>
-    <color name="progressvacation">#90CAF9</color>
-    <color name="confirmtext">#FFFFFF</color>
-    <color name="progressmain">#8B80FF</color> // 다크모드 : 메인 프로그레싱바 색상
-    <color name="checkbutton">#8B80FF</color>
-    <color name="textcolor">#000000</color>
-    <color name="textcolor_1">#FFFFFF</color>
-    <color name="mainbarstroke">#33FFFFFF</color>
-    <color name="morebutton">#2A2F3A</color>
-    <color name="reset">#FF6B6B</color>
+    <color name="progressvacation">@color/progress_accent2</color>
+    <color name="confirmtext">@color/white</color>
+    <color name="progressmain">@color/progress_accent2</color>
+    <color name="checkbutton">#0B63C7</color>
+    <color name="button_action_bg">#0B63C7</color>
+    <color name="button_action_text">#FFFFFF</color>
+    <color name="button_outline">#90CAF9</color>
+    <color name="nav_selected">#90CAF9</color>
+    <color name="textcolor">@color/black</color>
+    <color name="textcolor_1">@color/text_primary</color>
+    <color name="mainbarstroke">@color/more</color>
+    <color name="morebutton">@color/more</color>
+    <color name="reset">@color/button_reset</color>
 </resources>

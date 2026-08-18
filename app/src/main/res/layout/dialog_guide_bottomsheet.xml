@@ -6,7 +6,7 @@
     android:padding="20dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:backgroundTint="@color/card_bg">
+    android:background="@color/card_bg">
 
     <!-- 1) 가이드 헤더 -->
     <TextView
@@ -14,9 +14,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="8dp"
-        android:text="Welcome to PUBSERVE"
-        android:textColor="@color/textcolor_1"
-        android:textSize="18sp"
+        android:text="PUBSERVE 시작하기"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp"
         android:textStyle="bold" />
 
     <!-- 2) 스크롤 가능한 본문 (텍스트 + 이미지) -->
@@ -36,7 +36,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
                 android:lineSpacingExtra="4dp"
-                android:textColor="@color/textcolor_1" />
+                android:textColor="@color/text_primary" />
         </LinearLayout>
     </ScrollView>
 
@@ -55,19 +55,21 @@
             android:layout_weight="1"
             android:text="복무 시작일 선택하기"
             style="?attr/materialButtonOutlinedStyle"
-            android:textColor="@color/textcolor_1"
-            app:strokeColor="@color/textcolor_1"
-            app:strokeWidth="2dp"/>
+            android:textColor="@color/button_outline"
+            app:strokeColor="@color/button_outline"
+            app:strokeWidth="1.5dp"/>
 
         <Space
             android:layout_width="12dp"
             android:layout_height="wrap_content"/>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirm"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="확인" />
+            android:text="확인"
+            android:textColor="@color/button_action_text"
+            app:backgroundTint="@color/button_action_bg" />
     </LinearLayout>
 
 </LinearLayout>

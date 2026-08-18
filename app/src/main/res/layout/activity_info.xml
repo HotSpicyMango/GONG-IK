@@ -13,56 +13,46 @@
         android:id="@+id/scrollInfo"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="72dp"
+        android:layout_marginBottom="80dp"
         android:clipToPadding="false"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/bottomMenu"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
-            android:id="@+id/textInfo"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:paddingBottom="96dp"
-            android:layout_marginTop="24dp"
-            android:textSize="16sp"
-            android:textColor="@color/text_primary"
-            android:textIsSelectable="false"
-            android:longClickable="false"
-            android:lineSpacingExtra="4dp"
-            tools:text="info.html" />
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="96dp"
+            app:cardBackgroundColor="@color/card_bg"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/more"
+            app:strokeWidth="1dp">
+
+            <TextView
+                android:id="@+id/textInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:longClickable="false"
+                android:padding="18dp"
+                android:textColor="@color/text_primary"
+                android:textIsSelectable="false"
+                android:textSize="16sp"
+                tools:text="info.html" />
+        </com.google.android.material.card.MaterialCardView>
     </ScrollView>
 
-    <LinearLayout
+    <include
         android:id="@+id/bottomMenu"
+        layout="@layout/view_bottom_nav"
         android:layout_width="0dp"
-        android:layout_height="72dp"
-        android:background="@color/card_bg"
-        android:elevation="10dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-        android:paddingBottom="8dp"
-        android:minHeight="72dp"
+        android:layout_height="80dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <Button
-            android:id="@+id/buttonHome"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="홈으로"
-            android:textColor="@color/progress_accent2"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-    </LinearLayout>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

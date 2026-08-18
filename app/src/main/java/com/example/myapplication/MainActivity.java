@@ -1,7 +1,6 @@
 package com.example.myapplication;
 
 import androidx.appcompat.app.AppCompatDelegate;
-import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -40,6 +39,8 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.ViewGroup;
 import androidx.core.graphics.ColorUtils;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import android.view.ViewOutlineProvider;
 
@@ -88,7 +89,8 @@ public class MainActivity extends AppCompatActivity {
     // === 1년차 카드 제어용 UI 필드 ===
     private View card1Container;
     private EditText editDays1, editHours1, editMinutes1;
-    private Button buttonMinus1, buttonToggleFirstYearCard;
+    private Button buttonMinus1;
+    private MaterialButton buttonToggleFirstYearCard;
     private boolean showLockedFirstYearCard = false;
 
     /**
@@ -325,8 +327,6 @@ public class MainActivity extends AppCompatActivity {
         ProgressBar progress2 = findViewById(R.id.progress2);
         ProgressBar progress3 = findViewById(R.id.progress3);
 
-        Button buttonReset = findViewById(R.id.button2);
-
         attachClearErrorOnChange(editDays1, editHours1, editMinutes1,
                                  editDays2, editHours2, editMinutes2,
                                  editDays3, editHours3, editMinutes3);
@@ -387,11 +387,14 @@ public class MainActivity extends AppCompatActivity {
 
         // 7. 버튼 이벤트
 
-        Button btnGuide = findViewById(R.id.btnGuide);
-        btnGuide.setOnClickListener(v -> {
+        setBottomNavSelected(R.id.bottomNavHome);
+        findViewById(R.id.bottomNavHome).setOnClickListener(v -> setBottomNavSelected(R.id.bottomNavHome));
+        findViewById(R.id.bottomNavInfo).setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, GuideActivity.class);
             startActivity(intent);
+            overridePendingTransition(0, 0);
         });
+        findViewById(R.id.bottomNavReset).setOnClickListener(v -> showResetOptions());
 
         buttonMinus1.setOnClickListener(v -> {
             int[] n1 = normalizeInput(editDays1, editHours1, editMinutes1);
@@ -461,26 +464,48 @@ public class MainActivity extends AppCompatActivity {
             hideKeyboard(v);
         });
 
-        buttonReset.setOnClickListener(v -> {
-            String[] options = {"연가/병가 초기화", "전체 초기화"};
-            new AlertDialog.Builder(MainActivity.this)
-                    .setTitle("초기화 항목 선택")
-                    .setItems(options, (dialog, which) -> {
-                        switch (which) {
-                            case 0: // 연가/병가 초기화
-                                resetLeave();
-                                break;
-                            case 1: // 전체 초기화
-                                resetDischarge();
-                                resetLeave();
-                                getSharedPreferences(PREFS, MODE_PRIVATE)
-                                        .edit().putBoolean(PREF_FIRST_RUN, true).apply();
-                                showGuideFlow();
-                                break;
-                        }
-                    })
-                    .show();
+    }
+
+    private void showResetOptions() {
+        View resetView = getLayoutInflater().inflate(R.layout.dialog_reset_options, null);
+        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(MainActivity.this)
+                .setView(resetView)
+                .create();
+
+        resetView.findViewById(R.id.optionResetLeave).setOnClickListener(v -> {
+            resetLeave();
+            dialog.dismiss();
         });
+
+        resetView.findViewById(R.id.optionResetAll).setOnClickListener(v -> {
+            resetDischarge();
+            resetLeave();
+            getSharedPreferences(PREFS, MODE_PRIVATE)
+                    .edit().putBoolean(PREF_FIRST_RUN, true).apply();
+            dialog.dismiss();
+            showGuideFlow();
+        });
+
+        resetView.findViewById(R.id.buttonResetCancel).setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
+    }
+
+    private void setBottomNavSelected(int selectedItemId) {
+        setBottomNavItemSelected(R.id.bottomNavHome, selectedItemId == R.id.bottomNavHome);
+        setBottomNavItemSelected(R.id.bottomNavInfo, selectedItemId == R.id.bottomNavInfo);
+        setBottomNavItemSelected(R.id.bottomNavReset, selectedItemId == R.id.bottomNavReset);
+    }
+
+    private void setBottomNavItemSelected(int itemId, boolean selected) {
+        View item = findViewById(itemId);
+        if (item == null) return;
+        item.setSelected(selected);
+        if (item instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) item;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                group.getChildAt(i).setSelected(selected);
+            }
+        }
     }
 
     // 화면 복귀 시 진행률 갱신 콜백 재등록 및 1년차 잠금 상태 갱신
@@ -631,13 +656,17 @@ public class MainActivity extends AppCompatActivity {
 
         if (buttonToggleFirstYearCard != null) {
             buttonToggleFirstYearCard.setVisibility(locked ? View.VISIBLE : View.GONE);
-            buttonToggleFirstYearCard.setText(showLockedFirstYearCard
-                    ? "1년차 연가 숨기기"
-                    : "1년차 연가 보이기");
+            if (showLockedFirstYearCard) {
+                buttonToggleFirstYearCard.setText("1년차 연가 숨기기");
+                buttonToggleFirstYearCard.setIconResource(R.drawable.ic_visibility_off);
+            } else {
+                buttonToggleFirstYearCard.setText("1년차 연가 보이기");
+                buttonToggleFirstYearCard.setIconResource(R.drawable.ic_visibility);
+            }
         }
 
         if (card1Container != null) {
-            card1Container.setVisibility(!locked || showLockedFirstYearCard ? View.VISIBLE : View.GONE);
+            setFirstYearCardVisible(!locked || showLockedFirstYearCard);
         }
 
         if (buttonMinus1 != null) { buttonMinus1.setEnabled(!locked); }
@@ -645,6 +674,35 @@ public class MainActivity extends AppCompatActivity {
         if (editDays1 != null)   { editDays1.setEnabled(!locked); }
         if (editHours1 != null)  { editHours1.setEnabled(!locked); }
         if (editMinutes1 != null){ editMinutes1.setEnabled(!locked); }
+    }
+
+    private void setFirstYearCardVisible(boolean visible) {
+        if (card1Container == null) return;
+        if (visible && card1Container.getVisibility() == View.VISIBLE) return;
+        if (!visible && card1Container.getVisibility() != View.VISIBLE) return;
+
+        card1Container.animate().cancel();
+        if (visible) {
+            card1Container.setAlpha(0f);
+            card1Container.setTranslationY(-8f);
+            card1Container.setVisibility(View.VISIBLE);
+            card1Container.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setDuration(180L)
+                    .start();
+        } else {
+            card1Container.animate()
+                    .alpha(0f)
+                    .translationY(-8f)
+                    .setDuration(160L)
+                    .withEndAction(() -> {
+                        card1Container.setVisibility(View.GONE);
+                        card1Container.setAlpha(1f);
+                        card1Container.setTranslationY(0f);
+                    })
+                    .start();
+        }
     }
 
 
