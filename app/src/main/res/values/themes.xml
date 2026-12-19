@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:fontFamily">@font/font</item>
@@ -21,29 +21,80 @@
         <item name="elevationOverlayEnabled">false</item>
     </style>
 
-    <style name="AppBottomNavigationText">
+    <style name="AppBottomNavigationText" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/font</item>
         <item name="android:fontFamily">@font/font</item>
-        <item name="android:textSize">11sp</item>
-        <item name="android:includeFontPadding">false</item>
+        <item name="android:textSize">11dp</item>
+    </style>
+    <style name="AppBottomNavigationText.Active">
+        <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="AppBottomNavigation">
-        <item name="android:layout_height">80dp</item>
-        <item name="android:background">@color/card_bg</item>
-        <item name="android:elevation">10dp</item>
-        <item name="android:minHeight">80dp</item>
-        <item name="android:paddingTop">6dp</item>
-        <item name="android:paddingBottom">6dp</item>
-        <item name="itemActiveIndicatorStyle">@null</item>
-        <item name="itemIconSize">21dp</item>
-        <item name="itemIconTint">@color/tab_text_color</item>
-        <item name="itemPaddingBottom">4dp</item>
-        <item name="itemPaddingTop">6dp</item>
-        <item name="itemTextAppearanceActive">@style/AppBottomNavigationText</item>
-        <item name="itemTextAppearanceInactive">@style/AppBottomNavigationText</item>
-        <item name="itemTextColor">@color/tab_text_color</item>
-        <item name="labelVisibilityMode">labeled</item>
+    <style name="AppInfoTabText" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/font</item>
+        <item name="android:fontFamily">@font/font</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="AppInfoTabText.Active">
+        <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication"/>
+    <!-- 라이트·다크 공통. 모서리는 작은 요소 12dp, 큰 면(카드·다이얼로그·시트) 26dp 두 단계 -->
+    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication">
+        <item name="materialCardViewStyle">@style/AppCard</item>
+        <item name="colorSecondaryContainer">@color/oneui_primaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/nav_selected</item>
+        <item name="shapeAppearanceCornerExtraSmall">@style/AppShapeItem</item>
+        <item name="shapeAppearanceCornerSmall">@style/AppShapeItem</item>
+        <item name="shapeAppearanceCornerMedium">@style/AppShapeItem</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/AppShapeCard</item>
+        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialog</item>
+        <item name="popupMenuStyle">@style/AppPopupMenu</item>
+        <item name="dropDownListViewStyle">@style/AppPopupMenuList</item>
+        <!-- 스낵바. 형광 라임 글자가 보이도록 다크에서도 어두운 배경을 쓴다 -->
+        <item name="colorSurfaceInverse">#333333</item>
+        <item name="colorOnSurfaceInverse">#F2F2F2</item>
+        <item name="colorPrimaryInverse">#C6FF00</item>
+        <!-- Android 12+ 시스템 시작 화면은 아이콘 없이 바탕만 보여 시작 애니메이션으로 바로 이어지게 한다 -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/background</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@android:color/transparent</item>
+    </style>
+
+    <style name="AppPopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+    </style>
+    <style name="AppPopupMenuList" parent="Widget.AppCompat.ListView.DropDown">
+        <item name="android:listSelector">@android:color/transparent</item>
+    </style>
+    <style name="AppCard" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/card_bg</item>
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="AppShapeItem" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/item_corner_radius</item>
+    </style>
+    <style name="AppShapeCard" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/card_corner_radius</item>
+    </style>
+    <style name="AppBottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/AppBottomSheet</item>
+    </style>
+    <style name="AppBottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/card_bg</item>
+    </style>
+
+    <!-- 작은 버튼. 터치 영역 44dp, 보이는 높이 34dp -->
+    <style name="AppTonalButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">5dp</item>
+        <item name="android:insetBottom">5dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

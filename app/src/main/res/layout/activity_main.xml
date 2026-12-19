@@ -1,78 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- clipChildren=false: 하단바를 누를 때 커진 알약이 잘리지 않게 한다 -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:fitsSystemWindows="true"
+    android:clipChildren="false"
     tools:context=".MainActivity">
 
-    <ScrollView
-        android:id="@+id/scrollView2"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:fillViewport="true"
-        android:layout_marginBottom="80dp"
-        android:paddingBottom="48dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+    <eightbitlab.com.blurview.BlurTarget
+        android:id="@+id/blurTarget"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background">
 
-        <LinearLayout
-            android:id="@+id/mainLinearLayout"
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/homeContent"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:clipChildren="true"
-            android:clipToPadding="false"
-            android:orientation="vertical"
-            android:paddingBottom="24dp">
-
-            <Space
-                android:layout_width="match_parent"
-                android:layout_height="5dp" />
+            android:layout_height="match_parent">
 
             <LinearLayout
-                android:id="@+id/headerContent"
+                android:id="@+id/mainLinearLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp">
+                android:padding="20dp">
 
-                <TextView
-                    android:id="@+id/textViewPubserve"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginBottom="10dp"
-                    android:letterSpacing="0.03"
-                    android:text="PUBSERVE"
-                    android:textAllCaps="true"
-                    android:textColor="@color/text_primary"
-                    android:textSize="28sp"
-                    android:fontFamily="@font/pretendard_black" />
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/pretendard_black"
+                        android:text="PUBSERVE"
+                        android:textColor="@color/text_primary"
+                        android:textSize="30sp" />
+
+                    <ImageButton
+                        android:id="@+id/buttonMore"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="-12dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="더보기"
+                        android:src="@drawable/ic_more" />
+                </LinearLayout>
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:adjustViewBounds="true"
-                    app:cardBackgroundColor="@color/card_bg"
-                    app:cardCornerRadius="28dp"
-                    app:cardElevation="2dp"
-                    app:cardUseCompatPadding="true"
-                    app:strokeColor="@color/more"
-                    app:strokeWidth="1.5dp">
+                    android:layout_marginTop="12dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@android:color/transparent"
                         android:orientation="vertical"
-                        android:padding="20dp">
+                        android:padding="16dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -172,96 +162,97 @@
                             android:paddingRight="5dp"
                             android:paddingBottom="8dp"
                             android:text="0%"
-                            android:textColor="@color/progress_accent2"
+                            android:textColor="@color/text_primary"
                             android:textSize="15sp" />
 
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
 
-	            <LinearLayout
-	                android:layout_width="match_parent"
-	                android:layout_height="wrap_content"
-	                android:layout_marginTop="18dp"
-	                android:layout_marginBottom="28dp"
-	                android:orientation="vertical"
-	                android:paddingStart="5dp"
-	                android:paddingEnd="5dp">
-	
-	
-	                <com.google.android.material.button.MaterialButton
-	                    android:id="@+id/buttonToggleFirstYearCard"
-	                    android:layout_width="match_parent"
-	                    android:layout_height="wrap_content"
-	                    android:layout_marginBottom="8dp"
-	                    android:backgroundTint="@color/card_bg"
-	                    android:minHeight="0dp"
-	                    android:paddingVertical="11dp"
-	                    android:text="1년차 연가 보이기"
-	                    android:textColor="@color/button_outline"
-	                    android:textSize="14sp"
-	                    android:textStyle="bold"
-	                    android:visibility="gone"
-	                    app:cornerRadius="14dp"
-	                    app:icon="@drawable/ic_visibility"
-	                    app:iconGravity="textStart"
-	                    app:iconPadding="8dp"
-	                    app:iconTint="@color/button_outline"
-	                    app:strokeColor="@color/button_outline"
-	                    app:strokeWidth="1.2dp" />
-	
-	                <com.google.android.material.card.MaterialCardView
-	                    android:id="@+id/card1_container"
-	                    android:layout_width="match_parent"
-	                    android:layout_height="wrap_content"
-	                    app:cardBackgroundColor="@color/card_bg"
-	                    app:cardCornerRadius="24dp"
-	                    app:cardElevation="2dp"
-	                    app:cardUseCompatPadding="false"
-	                    app:strokeColor="@color/more"
-	                    app:strokeWidth="1.5dp">
-	
-	                    <LinearLayout
-	                        android:id="@+id/card1"
-	                        android:layout_width="match_parent"
-	                        android:layout_height="wrap_content"
-	                        android:background="@android:color/transparent"
-	                        android:orientation="vertical"
-	                        android:padding="20dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center_vertical"
+                    android:minHeight="44dp">
 
-                        <TextView
-                            android:id="@+id/title1"
-                            android:layout_width="wrap_content"
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="남은 휴가"
+                        android:textColor="@color/text_primary"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonToggleFirstYearCard"
+                        style="@style/AppTonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="1년차 연가 보이기"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_visibility"
+                        app:iconPadding="6dp"
+                        app:iconSize="18dp" />
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card1_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:letterSpacing="0.01"
-                            android:text="1년차 연가"
-                            android:textColor="@color/text_primary"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
+                            android:gravity="center_vertical"
+                            android:minHeight="44dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="1년차 연가"
+                                android:textColor="@color/text_primary"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonUse1"
+                                style="@style/AppTonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="44dp"
+                                android:contentDescription="1년차 연가 사용 기록하기"
+                                android:text="사용 기록하기" />
+                        </LinearLayout>
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
                             android:orientation="horizontal">
 
                             <TextView
                                 android:id="@+id/remaining1_left"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:letterSpacing="0.01"
-                                android:text="15일 0시간 0분"
                                 android:textColor="@color/text_primary"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="15일 0시간 0분" />
 
                             <TextView
                                 android:id="@+id/remaining1_right"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" / 15일"
                                 android:textColor="@color/text_secondary"
-                                android:textSize="14sp" />
+                                android:textSize="13sp"
+                                tools:text=" / 15일" />
                         </LinearLayout>
 
                         <ProgressBar
@@ -269,137 +260,70 @@
                             style="?android:attr/progressBarStyleHorizontal"
                             android:layout_width="match_parent"
                             android:layout_height="10dp"
-                            android:layout_marginTop="6dp"
-                            android:backgroundTint="@color/more"
-                            android:max="100"
-                            android:progress="100"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="4dp"
                             android:progressBackgroundTint="@color/more"
+                            android:progressDrawable="@drawable/progress_bar_rounded"
                             android:progressTint="@color/progress_accent2" />
-                        <!-- 입력 필드와 버튼 추가 -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="18dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <EditText
-                                android:id="@+id/editDays1"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:background="@drawable/edittext_rounded"
-                                android:hint="일"
-                                android:inputType="number"
-                                android:maxLines="1"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="10dp"
-                                android:textColor="@color/text_primary"
-                                android:textColorHint="@color/text_secondary"
-                                android:textSize="15sp" />
-
-                            <EditText
-                                android:id="@+id/editHours1"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:layout_weight="1"
-                                android:background="@drawable/edittext_rounded"
-                                android:hint="시간"
-                                android:inputType="number"
-                                android:maxLines="1"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="10dp"
-                                android:textColor="@color/text_primary"
-                                android:textColorHint="@color/text_secondary"
-                                android:textSize="15sp" />
-
-                            <EditText
-                                android:id="@+id/editMinutes1"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:layout_weight="1"
-                                android:background="@drawable/edittext_rounded"
-                                android:hint="분"
-                                android:inputType="number"
-                                android:maxLines="1"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="10dp"
-                                android:textColor="@color/text_primary"
-                                android:textColorHint="@color/text_secondary"
-                                android:textSize="15sp" />
-
-                            <Button
-                                android:id="@+id/buttonMinus1"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:backgroundTint="@color/button_action_bg"
-                                android:minWidth="0dp"
-                                android:minHeight="0dp"
-                                android:paddingHorizontal="18dp"
-                                android:paddingVertical="10dp"
-                                android:text="적용"
-                                android:textColor="@color/button_action_text"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-	                <com.google.android.material.card.MaterialCardView
-	                    android:layout_width="match_parent"
-	                    android:layout_height="wrap_content"
-	                    android:layout_marginTop="8dp"
-	                    app:cardBackgroundColor="@color/card_bg"
-	                    app:cardCornerRadius="24dp"
-	                    app:cardElevation="2dp"
-	                    app:cardUseCompatPadding="false"
-	                    app:strokeColor="@color/more"
-	                    app:strokeWidth="1.5dp">
-	
-	                    <LinearLayout
-	                        android:id="@+id/card2"
-	                        android:layout_width="match_parent"
-	                        android:layout_height="wrap_content"
-	                        android:background="@android:color/transparent"
-	                        android:orientation="vertical"
-	                        android:padding="20dp">
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
 
-                        <TextView
-                            android:id="@+id/title2"
-                            android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:letterSpacing="0.01"
-                            android:text="2년차 연가"
-                            android:textColor="@color/text_primary"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
+                            android:gravity="center_vertical"
+                            android:minHeight="44dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="2년차 연가"
+                                android:textColor="@color/text_primary"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonUse2"
+                                style="@style/AppTonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="44dp"
+                                android:contentDescription="2년차 연가 사용 기록하기"
+                                android:text="사용 기록하기" />
+                        </LinearLayout>
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
                             android:orientation="horizontal">
 
                             <TextView
                                 android:id="@+id/remaining2_left"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:letterSpacing="0.01"
-                                android:text="13일 0시간 0분"
                                 android:textColor="@color/text_primary"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="13일 0시간 0분" />
 
                             <TextView
                                 android:id="@+id/remaining2_right"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" / 13일"
                                 android:textColor="@color/text_secondary"
-                                android:textSize="14sp" />
+                                android:textSize="13sp"
+                                tools:text=" / 13일" />
                         </LinearLayout>
 
                         <ProgressBar
@@ -407,137 +331,70 @@
                             style="?android:attr/progressBarStyleHorizontal"
                             android:layout_width="match_parent"
                             android:layout_height="10dp"
-                            android:layout_marginTop="6dp"
-                            android:backgroundTint="@color/more"
-                            android:max="100"
-                            android:progress="100"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="4dp"
                             android:progressBackgroundTint="@color/more"
+                            android:progressDrawable="@drawable/progress_bar_rounded"
                             android:progressTint="@color/progress_accent2" />
-                        <!-- 입력 필드와 버튼 추가 -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="18dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <EditText
-                                android:id="@+id/editDays2"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:background="@drawable/edittext_rounded"
-                                android:hint="일"
-                                android:inputType="number"
-                                android:maxLines="1"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="10dp"
-                                android:textColor="@color/text_primary"
-                                android:textColorHint="@color/text_secondary"
-                                android:textSize="15sp" />
-
-                            <EditText
-                                android:id="@+id/editHours2"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:layout_weight="1"
-                                android:background="@drawable/edittext_rounded"
-                                android:hint="시간"
-                                android:inputType="number"
-                                android:maxLines="1"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="10dp"
-                                android:textColor="@color/text_primary"
-                                android:textColorHint="@color/text_secondary"
-                                android:textSize="15sp" />
-
-                            <EditText
-                                android:id="@+id/editMinutes2"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:layout_weight="1"
-                                android:background="@drawable/edittext_rounded"
-                                android:hint="분"
-                                android:inputType="number"
-                                android:maxLines="1"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="10dp"
-                                android:textColor="@color/text_primary"
-                                android:textColorHint="@color/text_secondary"
-                                android:textSize="15sp" />
-
-                            <Button
-                                android:id="@+id/buttonMinus2"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:backgroundTint="@color/button_action_bg"
-                                android:minWidth="0dp"
-                                android:minHeight="0dp"
-                                android:paddingHorizontal="18dp"
-                                android:paddingVertical="10dp"
-                                android:text="적용"
-                                android:textColor="@color/button_action_text"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-	                <com.google.android.material.card.MaterialCardView
-	                    android:layout_width="match_parent"
-	                    android:layout_height="wrap_content"
-	                    android:layout_marginTop="8dp"
-	                    app:cardBackgroundColor="@color/card_bg"
-	                    app:cardCornerRadius="24dp"
-	                    app:cardElevation="2dp"
-	                    app:cardUseCompatPadding="false"
-	                    app:strokeColor="@color/more"
-	                    app:strokeWidth="1.5dp">
-	
-	                    <LinearLayout
-	                        android:id="@+id/card3"
-	                        android:layout_width="match_parent"
-	                        android:layout_height="wrap_content"
-	                        android:background="@android:color/transparent"
-	                        android:orientation="vertical"
-	                        android:padding="20dp">
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
 
-                        <TextView
-                            android:id="@+id/title3"
-                            android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:letterSpacing="0.01"
-                            android:text="병가"
-                            android:textColor="@color/text_primary"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
+                            android:gravity="center_vertical"
+                            android:minHeight="44dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="병가"
+                                android:textColor="@color/text_primary"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonUse3"
+                                style="@style/AppTonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="44dp"
+                                android:contentDescription="병가 사용 기록하기"
+                                android:text="사용 기록하기" />
+                        </LinearLayout>
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
                             android:orientation="horizontal">
 
                             <TextView
                                 android:id="@+id/remaining3_left"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:letterSpacing="0.01"
-                                android:text="30일 0시간 0분"
                                 android:textColor="@color/text_primary"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="30일 0시간 0분" />
 
                             <TextView
                                 android:id="@+id/remaining3_right"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" / 30일"
                                 android:textColor="@color/text_secondary"
-                                android:textSize="14sp" />
+                                android:textSize="13sp"
+                                tools:text=" / 30일" />
                         </LinearLayout>
 
                         <ProgressBar
@@ -545,95 +402,145 @@
                             style="?android:attr/progressBarStyleHorizontal"
                             android:layout_width="match_parent"
                             android:layout_height="10dp"
-                            android:layout_marginTop="6dp"
-                            android:backgroundTint="@color/more"
-                            android:max="100"
-                            android:progress="100"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="4dp"
                             android:progressBackgroundTint="@color/more"
+                            android:progressDrawable="@drawable/progress_bar_rounded"
                             android:progressTint="@color/progress_accent2" />
-                        <!-- 입력 필드와 버튼 추가 -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="18dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <EditText
-                                android:id="@+id/editDays3"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:background="@drawable/edittext_rounded"
-                                android:hint="일"
-                                android:inputType="number"
-                                android:maxLines="1"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="10dp"
-                                android:textColor="@color/text_primary"
-                                android:textColorHint="@color/text_secondary"
-                                android:textSize="15sp" />
-
-                            <EditText
-                                android:id="@+id/editHours3"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:layout_weight="1"
-                                android:background="@drawable/edittext_rounded"
-                                android:hint="시간"
-                                android:inputType="number"
-                                android:maxLines="1"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="10dp"
-                                android:textColor="@color/text_primary"
-                                android:textColorHint="@color/text_secondary"
-                                android:textSize="15sp" />
-
-                            <EditText
-                                android:id="@+id/editMinutes3"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:layout_weight="1"
-                                android:background="@drawable/edittext_rounded"
-                                android:hint="분"
-                                android:inputType="number"
-                                android:maxLines="1"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="10dp"
-                                android:textColor="@color/text_primary"
-                                android:textColorHint="@color/text_secondary"
-                                android:textSize="15sp" />
-
-                            <Button
-                                android:id="@+id/buttonMinus3"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:backgroundTint="@color/button_action_bg"
-                                android:minWidth="0dp"
-                                android:minHeight="0dp"
-                                android:paddingHorizontal="18dp"
-                                android:paddingVertical="10dp"
-                                android:text="적용"
-                                android:textColor="@color/button_action_text"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <LinearLayout
+            android:id="@+id/infoContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/pretendard_black"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:text="유용한 정보"
+                android:textColor="@color/text_primary"
+                android:textSize="30sp" />
+
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tabLayout"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/bg_info_tabs"
+                app:tabIndicator="@drawable/info_tab_indicator"
+                app:tabIndicatorAnimationMode="linear"
+                app:tabIndicatorColor="@color/oneui_primaryContainer"
+                app:tabIndicatorFullWidth="true"
+                app:tabIndicatorGravity="stretch"
+                app:tabMinWidth="0dp"
+                app:tabPaddingEnd="0dp"
+                app:tabPaddingStart="0dp"
+                app:tabRippleColor="@null"
+                app:tabSelectedTextAppearance="@style/AppInfoTabText.Active"
+                app:tabSelectedTextColor="@color/nav_selected"
+                app:tabTextAppearance="@style/AppInfoTabText"
+                app:tabTextColor="@color/text_secondary" />
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/viewPager"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
         </LinearLayout>
-    </ScrollView>
+    </eightbitlab.com.blurview.BlurTarget>
 
-    <include
-        android:id="@+id/bottomMenu"
-        layout="@layout/view_bottom_nav"
-        android:layout_width="0dp"
-        android:layout_height="80dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottomNavWrapper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <eightbitlab.com.blurview.BlurView
+            android:id="@+id/bottomNavPill"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_bottom_nav"
+            android:clipToOutline="true"
+            android:elevation="6dp"
+            android:paddingHorizontal="4dp"
+            app:blurOverlayColor="@color/bottom_nav_blur_overlay"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="152dp">
+
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottomNavigation"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:minHeight="0dp"
+                app:elevation="0dp"
+                app:itemIconSize="18dp"
+                app:itemIconTint="@color/tab_text_color"
+                app:itemPaddingBottom="7dp"
+                app:itemPaddingTop="6dp"
+                app:itemTextAppearanceActive="@style/AppBottomNavigationText.Active"
+                app:itemTextAppearanceInactive="@style/AppBottomNavigationText"
+                app:itemTextColor="@color/tab_text_color"
+                app:labelVisibilityMode="labeled"
+                app:menu="@menu/main_bottom_nav" />
+        </eightbitlab.com.blurview.BlurView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- 시작 애니메이션. 같은 글자를 겹치고 위 글자를 왼쪽부터 드러낸다 -->
+    <FrameLayout
+        android:id="@+id/splash"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background"
+        android:importantForAccessibility="noHideDescendants"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/pretendard_black"
+            android:text="PUBSERVE"
+            android:textColor="@color/more"
+            android:textSize="48dp" />
+
+        <TextView
+            android:id="@+id/splashFill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/pretendard_black"
+            android:text="PUBSERVE"
+            android:textColor="@color/progress_accent2"
+            android:textSize="48dp" />
+
+        <TextView
+            android:id="@+id/splashPercent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="42dp"
+            android:fontFamily="@font/d2c"
+            android:text="0%"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/card_bg"
     android:orientation="vertical"
     android:padding="22dp">
 
@@ -34,11 +33,10 @@
         android:layout_marginTop="18dp"
         android:clickable="true"
         android:focusable="true"
-        android:foreground="?attr/selectableItemBackground"
         app:cardBackgroundColor="@color/background"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/item_corner_radius"
         app:cardElevation="0dp"
-        app:rippleColor="@color/oneui_ripple"
+        app:rippleColor="@android:color/transparent"
         app:strokeColor="@color/more"
         app:strokeWidth="1dp">
 
@@ -77,11 +75,10 @@
         android:layout_marginTop="10dp"
         android:clickable="true"
         android:focusable="true"
-        android:foreground="?attr/selectableItemBackground"
         app:cardBackgroundColor="@color/background"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/item_corner_radius"
         app:cardElevation="0dp"
-        app:rippleColor="@color/oneui_ripple"
+        app:rippleColor="@android:color/transparent"
         app:strokeColor="@color/button_reset"
         app:strokeWidth="1dp">
 

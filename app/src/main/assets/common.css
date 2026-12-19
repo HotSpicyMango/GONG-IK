@@ -1,17 +1,18 @@
 @font-face {
     font-family: 'Pretendard';
-    src: url("file:///android_asset/fonts/pretendard_regular.woff2") format("woff2");
+    src: url("file:///android_res/font/pretendard_regular.ttf");
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Pretendard';
-    src: url("file:///android_asset/fonts/pretendard_bold.woff2") format("woff2");
+    src: url("file:///android_res/font/pretendard_semibold.ttf");
     font-weight: 700;
     font-display: swap;
 }
 
+/* --background 같은 색상 변수는 WebViewFragment가 앱 색상으로 채운다 */
 :root {
     color-scheme: light dark;
 }
@@ -20,161 +21,89 @@
     box-sizing: border-box;
 }
 
-html {
-    -webkit-text-size-adjust: 100%;
-}
-
 body {
-    font-family: 'Pretendard', sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    max-width: 680px;
-    margin: 20px auto;
-    padding: 16px;
-    background-color: #F5F7FA;
-    color: #111827;
+    margin: 0;
+    padding: 20px 20px 120px; /* 아래 여백: 떠 있는 하단바에 가리지 않게 */
+    background: var(--background);
+    color: var(--text);
+    font: 16px/1.5 'Pretendard', sans-serif;
 }
 
-.title-main,
-.title-sub {
-    color: #0072DE;
-    font-weight: 700;
+h2 {
+    margin: 28px 0 12px;
+    font-size: 18px;
 }
 
-h1.title-main {
-    font-size: 1.5rem;
+h3 {
+    margin: 20px 0 12px;
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+body > :first-child {
+    margin-top: 0;
+}
+
+/* 홈 화면의 카드와 같은 모양 */
+body > ul,
+body > p,
+body > blockquote {
     margin: 0 0 12px;
-    font-weight: 700;
+    padding: 16px;
+    border-radius: 26px;
+    background: var(--card);
 }
 
-h2.title-sub {
-    font-size: 1.125rem;
-    margin: 24px 0 8px;
-    font-weight: 700;
-}
-
-ol,
 ul {
-    padding-left: 20px;
+    padding: 0;
+    list-style: none;
 }
 
-body > ol,
 body > ul {
-    margin-bottom: 20px;
+    padding: 6px 16px;
+}
+
+li {
+    padding: 12px 0;
 }
 
 li + li {
-    margin-top: 6px;
+    border-top: 1px solid var(--divider);
 }
 
-.danger {
-    color: inherit;
-    font-weight: 700;
-}
-
-.warning {
-    color: inherit;
-    font-weight: 700;
-}
-
-.callout,
-.law-box {
-    border-left: 4px solid #0072DE;
-    background: #EAF3FF;
-    border-radius: 14px;
-}
-
-.callout {
+li > ul {
     margin-top: 8px;
-    padding: 12px 14px;
-    font-size: 0.95em;
-}
-
-.law-box {
-    margin: 12px 0;
     padding-left: 12px;
+    color: var(--text-secondary);
 }
 
-.law-box li,
-.law-box p,
-.law-box ul {
-    color: inherit;
+li > ul > li {
+    padding: 4px 0;
+    border: 0;
 }
 
-.law-title {
-    color: #0072DE;
-    font-weight: 700;
+/* 안내 상자 */
+body > blockquote,
+li > blockquote {
+    background: var(--notice);
 }
 
-body.guide-page {
-    max-width: none;
-    padding: 20px;
-    color: #111827;
+li > blockquote {
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 15px;
 }
 
-body.guide-page h1 {
-    color: #0072DE;
-    font-size: 22px;
-    margin-bottom: 12px;
+blockquote p {
+    margin: 0 0 8px;
 }
 
-body.guide-page h4 {
-    color: #374151;
-    font-weight: 400;
-    font-size: 16px;
-    margin-bottom: 16px;
+blockquote > :last-child {
+    margin-bottom: 0;
 }
 
-body.guide-page li {
-    margin: 8px 0;
-}
-
-a {
-    color: #0072DE;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-@media (prefers-color-scheme: dark) {
-    body {
-        background-color: #0F1115;
-        color: #F3F4F6;
-    }
-
-    .law-title,
-    .title-main,
-    .title-sub {
-        color: #90CAF9;
-    }
-
-    .danger {
-        color: inherit;
-    }
-
-    .warning {
-        color: inherit;
-    }
-
-    .callout,
-    .law-box {
-        border-left-color: #90CAF9;
-        background: #102A43;
-    }
-
-    body.guide-page {
-        background-color: #0F1115;
-        color: #F3F4F6;
-    }
-
-    body.guide-page a,
-    body.guide-page h1 {
-        color: #90CAF9;
-    }
-
-    body.guide-page h4 {
-        color: #B0B7C3;
-    }
+blockquote li {
+    padding: 4px 0;
+    border: 0;
 }

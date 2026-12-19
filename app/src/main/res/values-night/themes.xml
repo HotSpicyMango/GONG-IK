@@ -2,14 +2,14 @@
     <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:fontFamily">@font/font</item>
 
-        <item name="colorPrimary">@color/button_primary</item>
-        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimary">@color/oneui_primary</item>
+        <item name="colorOnPrimary">@color/oneui_onPrimary</item>
 
         <item name="colorPrimaryContainer">@color/card_bg</item>
         <item name="colorOnPrimaryContainer">@color/text_primary</item>
 
         <item name="colorSecondary">@color/progress_accent2</item>
-        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="colorOnSecondary">@color/oneui_onSecondary</item>
 
         <item name="android:colorBackground">@color/background</item>
 
@@ -24,7 +24,7 @@
         <item name="colorError">@color/button_reset</item>
         <item name="colorOnError">@android:color/white</item>
 
-        <item name="colorControlHighlight">@color/progress_accent2</item>
+        <item name="colorControlHighlight">@color/oneui_ripple</item>
 
         <item name="android:forceDarkAllowed">false</item>
         <item name="elevationOverlayEnabled">false</item>

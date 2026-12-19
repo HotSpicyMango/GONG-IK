@@ -3,15 +3,15 @@ plugins {
 }
 
 android {
-    namespace = "com.example.myapplication"
-    compileSdk = 36
+    namespace = "com.mango.pubserve"
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.mango.pubserve"
         minSdk = 29
-        targetSdk = 35
-        versionCode = 13
-        versionName = "1.5.0"
+        targetSdk = 37
+        versionCode = 14
+        versionName = "1.6.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -33,6 +33,8 @@ android {
 
 dependencies {
     implementation("io.noties.markwon:core:4.6.2")
+    implementation("com.atlassian.commonmark:commonmark:0.13.0") // Markwon이 쓰는 버전과 동일
+    implementation("com.github.Dimezis:BlurView:version-3.2.0")
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
