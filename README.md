@@ -36,10 +36,10 @@
 ## 스크린샷
 
 <div>
-  <img width="200" alt="Image" src="https://github.com/user-attachments/assets/4c794b6f-907c-4db2-9581-aa0e086e4e9a" />
-  <img width="200" alt="Image" src="https://github.com/user-attachments/assets/4da70ec8-947b-4a26-92f4-a4a6d92c030d" />
-  <img width="200" alt="Image" src="https://github.com/user-attachments/assets/972dac25-6d99-436f-9eff-356257eb922b" />
-  <img width="200" alt="Image" src="https://github.com/user-attachments/assets/1e741f69-f264-4890-b7ef-ac6a338c7031" />
+  <img width="200" alt="첫 실행 안내" src="docs/screenshots/start.png" />
+  <img width="200" alt="홈 화면" src="docs/screenshots/home.png" />
+  <img width="200" alt="휴가 사용 기록" src="docs/screenshots/leave.png" />
+  <img width="200" alt="휴가 제도 정보" src="docs/screenshots/info.png" />
 </div>
 
 ---
