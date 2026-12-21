@@ -1,6 +1,5 @@
 *.iml
 .gradle
-/local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -14,3 +13,15 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# 빌드 결과물 (APK는 GitHub 릴리스에 올린다)
+/app/release
+/app/debug
+*.apk
+*.aab
+
+# 서명키와 비밀번호
+*.jks
+*.keystore
+*.p12
+keystore.properties
