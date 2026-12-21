@@ -525,7 +525,6 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupInfoPager() {
         ViewPager2 pager = findViewById(R.id.viewPager);
-        pager.setUserInputEnabled(false);
         pager.setAdapter(new GuidePagerAdapter(this));
         String[] titles = {"연가", "병가", "공가", "청원", "특별", "정보"};
         TabLayout tabs = findViewById(R.id.tabLayout);

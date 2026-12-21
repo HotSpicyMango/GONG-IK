@@ -44,8 +44,7 @@ public class WebViewFragment extends Fragment {
         webView.getSettings().setAllowContentAccess(false);
         webView.getSettings().setAllowFileAccessFromFileURLs(true);
         webView.getSettings().setDomStorageEnabled(true);
-        webView.getSettings().setBuiltInZoomControls(true);
-        webView.getSettings().setDisplayZoomControls(false);
+        webView.getSettings().setSupportZoom(false);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             WebSettings settings = webView.getSettings();
@@ -56,6 +55,7 @@ public class WebViewFragment extends Fragment {
         webView.loadDataWithBaseURL("file:///android_asset/", renderMarkdown(fileName), "text/html", "utf-8", null);
 
         ((MainActivity) requireActivity()).shrinkBarWhileScrolling(webView);
+        webView.setOnTouchListener(new SwipeDirectionLock());
         return webView;
     }
 
