@@ -10,8 +10,8 @@ android {
         applicationId = "com.mango.pubserve"
         minSdk = 29
         targetSdk = 37
-        versionCode = 14
-        versionName = "1.6.0"
+        versionCode = 15
+        versionName = "2.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -28,6 +28,13 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+// README의 최신 버전 다운로드 링크가 이 파일명을 사용한다
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.outputs.forEach { it.outputFileName.set("pubserve.apk") }
     }
 }
 
