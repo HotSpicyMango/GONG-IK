@@ -1,14 +1,7 @@
 @font-face {
     font-family: 'Pretendard';
-    src: url("file:///android_res/font/pretendard_regular.ttf");
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Pretendard';
-    src: url("file:///android_res/font/pretendard_semibold.ttf");
-    font-weight: 700;
+    src: url("file:///android_res/font/pretendard_variable.ttf");
+    font-weight: 45 920;
     font-display: swap;
 }
 
@@ -27,6 +20,12 @@ body {
     background: var(--background);
     color: var(--text);
     font: 16px/1.5 'Pretendard', sans-serif;
+}
+
+h2,
+h3,
+strong {
+    font-weight: 600;
 }
 
 h2 {
